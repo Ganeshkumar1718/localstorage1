@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LocalStorage Full Example</title>
+</head>
+<body>
+
+    <h1>Register Form</h1>
+
+    <form id="registerForm">
+
+        <input type="text" id="name" placeholder="Enter Name"><br><br>
+
+        <input type="email" id="email" placeholder="Enter Email"><br><br>
+
+        <input type="password" id="password" placeholder="Enter Password"><br><br>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <br>
+
+    <button onclick="getData()">Get Data</button>
+    <button onclick="removeData()">Remove Data</button>
+    <button onclick="clearData()">Clear All Data</button>
+
+    <h2 id="result"></h2>
+
+    <script>
+
+        // Register Form Submit
+        let form = document.getElementById("registerForm");
+
+        form.addEventListener("submit", function(e){
+
+            e.preventDefault();
+
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let password = document.getElementById("password").value;
+
+            // Object Creation
+            let userData = {
+                name: name,
+                email: email,
+                password: password
+            };
+
+            // JSON.stringify()
+            let convertString = JSON.stringify(userData);
+
+            // localStorage setItem()
+            localStorage.setItem("user", convertString);
+
+            alert("Data Saved Successfully");
+
+        });
+
+        // localStorage getItem() + JSON.parse()
+        function getData(){
+
+            let data = localStorage.getItem("user");
+
+            let convertObject = JSON.parse(data);
+
+            document.getElementById("result").innerHTML =
+            `
+            Name: ${convertObject.name} <br>
+            Email: ${convertObject.email} <br>
+            Password: ${convertObject.password}
+            `;
+
+            console.log(convertObject);
+
+        }
+
+        // localStorage removeItem()
+        function removeData(){
+
+            localStorage.removeItem("user");
+
+            alert("User Data Removed");
+
+        }
+
+        // localStorage clear()
+        function clearData(){
+
+            localStorage.clear();
+
+            alert("All Data Cleared");
+
+        }
+
+        // localStorage length
+        console.log(localStorage.length);
+
+        // localStorage key()
+        console.log(localStorage.key(0));
+
+    </script>
+
+</body>
+</html>
